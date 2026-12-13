@@ -26,4 +26,5 @@ export const ui = {
     "m-0 max-h-48 list-none overflow-auto rounded border border-neutral-200 p-0",
   checkboxItem: "border-b border-neutral-100 px-2 py-1.5",
   checkboxLabel: "flex items-center gap-2 text-sm",
+  mutedLink: "text-sm text-neutral-500 no-underline",
 } as const
