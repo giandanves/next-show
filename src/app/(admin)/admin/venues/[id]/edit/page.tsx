@@ -8,6 +8,7 @@ import getVenueForAdmin from "src/app/venues/queries/getVenueForAdmin"
 import {isPlatformAdmin} from "src/lib/artistAccess"
 import {formatShowAddress} from "src/lib/showFormatting"
 import type {Role} from "types"
+import {PendingPublicationBanner} from "../../../components/PendingPublicationBanner"
 import {TransferVenueOwnership} from "../../../components/TransferVenueOwnership"
 import {VenueForm} from "../../../components/VenueForm"
 import {ui} from "../../../ui"
@@ -42,9 +43,9 @@ function EditVenue() {
   return (
     <>
       <h1 className={ui.h1}>Editar venue</h1>
+      <PendingPublicationBanner publicationStatus={venue.publicationStatus} entityLabel="venue" />
       <p className={ui.hint}>
-        Status: {venue.publicationStatus} · Owner:{" "}
-        {venue.owner.name ? `${venue.owner.name} (${venue.owner.email})` : venue.owner.email}
+        Owner: {venue.owner.name ? `${venue.owner.name} (${venue.owner.email})` : venue.owner.email}
       </p>
       <VenueForm
         mode="edit"

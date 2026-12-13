@@ -4,6 +4,7 @@ import Link from "next/link"
 import {Suspense} from "react"
 import {useQuery} from "@blitzjs/rpc"
 import getVenuesForAdmin from "src/app/venues/queries/getVenuesForAdmin"
+import {PublicationStatusBadge} from "../components/PublicationStatusBadge"
 import {ui} from "../ui"
 
 function VenuesTable() {
@@ -34,7 +35,9 @@ function VenuesTable() {
               <td className={ui.td}>{v.name}</td>
               <td className={ui.td}>{v.slug}</td>
               <td className={ui.td}>{[v.city, v.region].filter(Boolean).join(", ") || "—"}</td>
-              <td className={ui.td}>{v.publicationStatus}</td>
+              <td className={ui.td}>
+                <PublicationStatusBadge status={v.publicationStatus} />
+              </td>
               <td className={ui.td}>{v.owner.name ? `${v.owner.name} (${v.owner.email})` : v.owner.email}</td>
               <td className={ui.td}>
                 <Link href={`/admin/venues/${v.id}/edit`}>Editar</Link>

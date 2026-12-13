@@ -5,7 +5,9 @@ import {Suspense} from "react"
 import {useParams} from "next/navigation"
 import {useQuery} from "@blitzjs/rpc"
 import getArtistForAdmin from "src/app/artists/queries/getArtistForAdmin"
+import {isPublished} from "src/lib/publicationStatus"
 import {ArtistForm} from "../../../components/ArtistForm"
+import {PendingPublicationBanner} from "../../../components/PendingPublicationBanner"
 import {ui} from "../../../ui"
 
 function EditArtist() {
@@ -17,13 +19,25 @@ function EditArtist() {
     return <p className={ui.error}>Artista não encontrado.</p>
   }
 
+  const published = isPublished(artist.publicationStatus)
+
   return (
     <>
       <h1 className={ui.h1}>Editar artista</h1>
+      <PendingPublicationBanner
+        publicationStatus={artist.publicationStatus}
+        entityLabel="artista"
+      />
       <div className={ui.actions}>
         <Link href={`/admin/artists/${artistId}/shows`}>Shows</Link>
         <Link href={`/admin/artists/${artistId}/members`}>Membros</Link>
-        <Link href={`/${artist.slug}`}>Ver página pública</Link>
+        {published ? (
+          <Link href={`/${artist.slug}`}>Ver página pública</Link>
+        ) : (
+          <span className={ui.mutedLink} title="Disponível depois da aprovação">
+            Página pública (aguardando aprovação)
+          </span>
+        )}
       </div>
       <ArtistForm mode="edit" initial={artist} />
     </>

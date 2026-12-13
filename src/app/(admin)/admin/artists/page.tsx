@@ -4,6 +4,7 @@ import Link from "next/link"
 import {Suspense} from "react"
 import {useQuery} from "@blitzjs/rpc"
 import getArtistsForAdmin from "src/app/artists/queries/getArtistsForAdmin"
+import {PublicationStatusBadge} from "../components/PublicationStatusBadge"
 import {ui} from "../ui"
 
 function ArtistsTable() {
@@ -38,7 +39,9 @@ function ArtistsTable() {
                   a.slug
                 )}
               </td>
-              <td className={ui.td}>{a.publicationStatus}</td>
+              <td className={ui.td}>
+                <PublicationStatusBadge status={a.publicationStatus} />
+              </td>
               <td className={ui.td}>{a.owner.email}</td>
               <td className={ui.td}>
                 <Link href={`/admin/artists/${a.id}/edit`}>Editar</Link>
