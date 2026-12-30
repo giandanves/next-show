@@ -14,6 +14,26 @@ blitz dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Storybook
+
+Public UI components live in `src/components/ui/`. Admin-only UI stays in `src/app/(admin)/`.
+
+```
+npm run storybook
+```
+
+Open [http://localhost:6006](http://localhost:6006). The preview loads `src/app/styles/globals.css`, so brand tokens such as `text-primary`, `bg-primary-gradient`, and `font-cocogoose` work in stories.
+
+Static build:
+
+```
+npm run build-storybook
+```
+
+Output goes to `storybook-static/`.
+
+This repo uses Storybook 8.6 with `@storybook/nextjs`. Webpack is pinned to `5.101.2` so Storybook can compile against Next.js 15.5.
+
 ## Environment Variables
 
 Ensure the `.env` / `.env.local` file has required environment variables. See [`.env.example`](.env.example) and the full Vercel + Neon guide in [`docs/deploy-vercel-neon.md`](docs/deploy-vercel-neon.md).
