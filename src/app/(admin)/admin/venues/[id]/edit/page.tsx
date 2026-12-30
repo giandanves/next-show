@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import {Suspense} from "react"
 import {useParams} from "next/navigation"
 import {useQuery} from "@blitzjs/rpc"
@@ -47,6 +48,9 @@ function EditVenue() {
       <p className={ui.hint}>
         Owner: {venue.owner.name ? `${venue.owner.name} (${venue.owner.email})` : venue.owner.email}
       </p>
+      <div className={ui.actions}>
+        <Link href={`/admin/venues/${venue.id}/shows`}>Shows</Link>
+      </div>
       <VenueForm
         mode="edit"
         initial={{
