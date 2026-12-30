@@ -32,6 +32,17 @@ DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/next-show_test
 DIRECT_URL=postgresql://USER:PASSWORD@localhost:5432/next-show_test
 ```
 
+## Database
+
+Prisma CLI does not load `.env.local` by itself. Use the npm scripts so local Neon/Postgres URLs from `.env.local` are applied:
+
+```
+npm run db:migrate
+npm run db:seed
+```
+
+See [`docs/deploy-vercel-neon.md`](docs/deploy-vercel-neon.md) for the full Vercel + Neon setup.
+
 ## Tests
 
 Runs your tests using Jest.

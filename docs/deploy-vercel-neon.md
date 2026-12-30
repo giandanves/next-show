@@ -28,10 +28,10 @@ Generate a session secret:
 openssl rand -hex 32
 ```
 
-Apply schema + seed:
+Apply schema + seed. These npm scripts load `.env.local` when it is present (Prisma CLI otherwise reads only `.env`, which is empty in this repo):
 
 ```bash
-npx prisma migrate deploy
+npm run db:migrate
 npm run db:seed
 npm run dev
 ```
