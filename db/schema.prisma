@@ -26,6 +26,8 @@ model User {
   hashedPassword String?
   /// USER | CREATOR | ADMIN
   role           String   @default("USER")
+  /// Set when the user confirms the email verification Token.
+  emailVerifiedAt DateTime?
 
   tokens   Token[]
   sessions Session[]
@@ -155,6 +157,7 @@ model Artist {
   ownerUserId Int
   members     ArtistMember[]
   showLinks   ShowArtist[]
+  showInvites ShowArtistInvite[]
 }
 
 /// Delegated edit access on an artist profile (owner remains on Artist.ownerUserId).
@@ -222,16 +225,26 @@ model ShowArtist {
   @@index([participationStatus])
 }
 
+/// Show participation invite bound to an artist. A shareable token may locate the
+/// invite, but only a logged-in owner or EDITOR of that artist can accept or decline.
 model ShowArtistInvite {
   id        Int       @id @default(autoincrement())
   createdAt DateTime  @default(now())
-  tokenHash String    @unique
+  updatedAt DateTime  @updatedAt
+  /// Optional hash of the shareable locator. Acceptance still requires a session.
+  tokenHash String?   @unique
   expiresAt DateTime
   consumedAt DateTime?
 
   showArtist   ShowArtist @relation(fields: [showArtistId], references: [id], onDelete: Cascade)
   showArtistId Int        @unique
 
+  /// Artist this invite belongs to. Owner and EDITOR members act on it while logged in.
+  artist   Artist @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  artistId Int
+
   invitedBy       User @relation(fields: [invitedByUserId], references: [id])
   invitedByUserId Int
+
+  @@index([artistId])
 }
