@@ -3,6 +3,7 @@ import db from "db"
 import {Password} from "src/lib/password"
 import type {Role} from "types"
 import {Signup} from "../validations"
+import sendVerificationEmail from "./sendVerificationEmail"
 
 export default async function signup(input: unknown, ctx: Ctx) {
   const data = Signup.parse(input)
@@ -22,6 +23,12 @@ export default async function signup(input: unknown, ctx: Ctx) {
     userId: user.id,
     role,
   })
+
+  try {
+    await sendVerificationEmail(null, ctx)
+  } catch {
+    // Signup still succeeds; the user can resend verification from the admin banner.
+  }
 
   return {
     userId: user.id,

@@ -2,11 +2,13 @@ import {Ctx} from "blitz"
 import db from "db"
 import {CreateVenue} from "src/app/artists/validations"
 import {resolveStructuredAddress} from "src/lib/geo/locationDb"
+import {assertCreatorEmailVerified} from "src/lib/emailVerificationDb"
 import {initialPublicationStatus} from "src/lib/publicationStatus"
 import {requireCreatorOrAdmin} from "src/lib/sessionGuards"
 
 export default async function createVenue(input: unknown, ctx: Ctx) {
   const {userId, role} = requireCreatorOrAdmin(ctx)
+  await assertCreatorEmailVerified(userId, role)
   const data = CreateVenue.parse(input)
   const address = await resolveStructuredAddress(data.placeRef, data.houseNumber)
 
