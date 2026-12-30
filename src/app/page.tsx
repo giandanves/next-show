@@ -1,5 +1,6 @@
 import Link from "next/link"
 import {HomeAdminCta} from "./components/HomeAdminCta"
+import {HomeSessionMenu} from "./components/HomeSessionMenu"
 import Hero from "./compositions/Hero"
 
 export const dynamic = "force-dynamic"
@@ -19,18 +20,7 @@ export default function Home() {
           >
             <strong>Ver artista demo</strong>
           </Link>
-          <Link
-            href="/login"
-            className="inline-flex h-12 w-[200px] max-w-xs items-center justify-center rounded-xl border border-primary-light bg-white px-6 text-[15px] text-neutral-800 transition hover:bg-secondary-light/40"
-          >
-            <strong>Login</strong>
-          </Link>
-          <Link
-            href="/signup"
-            className="inline-flex h-12 w-[200px] max-w-xs items-center justify-center rounded-xl border border-primary-light bg-white px-6 text-[15px] text-neutral-800 transition hover:bg-secondary-light/40"
-          >
-            <strong>Sign up</strong>
-          </Link>
+          <HomeSessionMenu />
           <HomeAdminCta />
         </div>
       </main>
