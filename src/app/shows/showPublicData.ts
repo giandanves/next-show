@@ -42,6 +42,7 @@ export async function fetchShowById(showId: number) {
         },
       },
       artistLinks: {
+        where: {participationStatus: {not: "DECLINED"}},
         orderBy: [{displayOrder: "asc"}, {id: "asc"}],
         select: {
           participationStatus: true,

@@ -89,10 +89,15 @@ export const AssignArtistToShow = z.object({
   artistId: z.number().int().positive(),
 })
 
-export const AcceptShowParticipation = z.object({
-  token: z.string().min(1),
-})
+const ShowParticipationRef = z
+  .object({
+    token: z.string().min(1).optional(),
+    showArtistId: z.number().int().positive().optional(),
+  })
+  .refine((data) => Boolean(data.token) || Boolean(data.showArtistId), {
+    message: "Provide an invite token or showArtistId",
+  })
 
-export const DeclineShowParticipation = z.object({
-  token: z.string().min(1),
-})
+export const AcceptShowParticipation = ShowParticipationRef
+
+export const DeclineShowParticipation = ShowParticipationRef

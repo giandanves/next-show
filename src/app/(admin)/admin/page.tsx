@@ -19,6 +19,9 @@ function AdminDashboardLinks() {
       <Link href="/admin/venues" className={ui.buttonSecondary}>
         Venues
       </Link>
+      <Link href="/admin/invites" className={ui.buttonSecondary}>
+        Convites
+      </Link>
       {isAdmin && (
         <Link href="/admin/approvals" className={ui.buttonSecondary}>
           Aprovações
