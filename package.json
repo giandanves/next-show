@@ -12,8 +12,8 @@
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "prepare": "husky install",
-    "db:seed": "prisma db seed",
-    "db:migrate": "prisma migrate deploy"
+    "db:seed": "node scripts/run-with-env.mjs prisma db seed",
+    "db:migrate": "node scripts/run-with-env.mjs prisma migrate deploy"
   },
   "prisma": {
     "schema": "db/schema.prisma",
